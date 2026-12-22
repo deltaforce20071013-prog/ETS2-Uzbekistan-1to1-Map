@@ -1,13 +1,42 @@
 <!doctype html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#101820">
-<title>ETS2 Uzbekistan | Samarqand Map</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css">
-</head><body>
-<header class="topbar"><div class="brand"><span class="brand-mark">UZ</span><div><strong>ETS2 UZBEKISTAN</strong><small>1:1 GEOGRAPHIC MAP PROJECT</small></div></div><div class="status"><span class="dot"></span> MAP PREVIEW</div></header>
-<main><section class="intro"><div class="eyebrow">MAP DEVELOPMENT · PHASE 01</div><h1>Samarqand xaritasi</h1><p>Haqiqiy geografik koordinatalar asosidagi xarita prototipi. Hozircha bu ko‘cha xaritasi ko‘rinishi; 3D yo‘l geometriyasi va aniq tuman chegaralari keyingi bosqichda qo‘shiladi.</p></section>
-<section class="map-shell"><div id="map" aria-label="Samarqand xaritasi"></div><div class="map-caption"><span class="live-dot"></span> OPENSTREETMAP · WGS84 GPS</div></section>
-<section class="readout"><div><small>LATITUDE</small><strong id="lat">39.654200</strong></div><div><small>LONGITUDE</small><strong id="lon">66.959700</strong></div><div><small>MAP SCALE</small><strong>Geographic</strong></div></section>
-<section class="notice"><strong>Keyingi bosqich:</strong> Samarqand shahri va Samarqand tumani ma’muriy chegaralarini OSM’dan ajratish, yo‘l markaz chiziqlarini koordinatalari bilan olish va 1:1 metrli koordinata tizimiga tayyorlash.</section></main>
-<footer>Independent simulator project · Map data © OpenStreetMap contributors</footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="js/map.js"></script></body></html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101820">
+<title>ETS2 Uzbekistan | Samarqand 3D Map</title>
+<link href="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">UZ</span><div><strong>ETS2 UZBEKISTAN</strong><small>1:1 GEOGRAPHIC MAP PROJECT</small></div></div>
+  <div class="status"><span class="dot"></span><span id="statusText">3D GLOBE</span></div>
+</header>
+<main>
+  <section class="intro">
+    <div class="eyebrow">MAP DEVELOPMENT · PHASE 02</div>
+    <h1>Samarqand 3D xaritasi</h1>
+    <p>Haqiqiy GPS koordinatalaridagi Samarqand hududi. Globusni aylantiring, xaritani qiyalatib ko‘ring va yaqinlashtiring. Bu bosqichda balandlik relyefi va 3D binolar hali ulanmagan.</p>
+  </section>
+  <section class="map-shell">
+    <div id="map" aria-label="Samarqand 3D globus xaritasi"></div>
+    <div class="map-caption"><span class="live-dot"></span> OPENSTREETMAP · WGS84 · 3D CAMERA</div>
+    <div class="map-controls">
+      <button id="tiltBtn" type="button" aria-label="Kamerani qiyalatish">3D TILT</button>
+      <button id="homeBtn" type="button" aria-label="Samarqandga qaytish">SAMARQAND</button>
+    </div>
+    <div id="loading" class="loading">3D xarita yuklanmoqda...</div>
+  </section>
+  <section class="readout">
+    <div><small>LATITUDE</small><strong id="lat">39.654200</strong></div>
+    <div><small>LONGITUDE</small><strong id="lon">66.959700</strong></div>
+    <div><small>VIEW</small><strong id="viewMode">3D</strong></div>
+  </section>
+  <section class="notice"><strong>Keyingi texnik bosqich:</strong> Samarqand shahri va tumani chegaralarini hamda OSM yo‘l chiziqlarini yuklab, ularni haqiqiy metr o‘lchamidagi 3D yo‘l geometriyasiga aylantirish. Hozirgi 3D sahna — koordinatali globus; u hali haydash mumkin bo‘lgan xarita emas.</section>
+</main>
+<footer>Independent simulator project · Map imagery © OpenStreetMap contributors</footer>
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Cesium.js"></script>
+<script src="js/map.js"></script>
+</body>
+</html>
